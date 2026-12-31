@@ -1,0 +1,115 @@
+{
+  "author": "Iryna Babrouskaya",
+  "entries": [
+    {
+      "id": "ai-and-wellbeing",
+      "be": {
+        "title": "Штучны інтэлект і псіхалагічны дабрабыт",
+        "summary": "Дзе заканчваецца карысны інструмент і пачынаецца залежнасць ад лічбавага суразмоўцы?",
+        "questions": [
+          "Як выкарыстанне ШІ звязана з адчуваннем адзіноты і сацыяльнай падтрымкі?",
+          "Што вядома пра ўплыў ШІ на кагнітыўную нагрузку і прафесійнае выгаранне?",
+          "Як даследаванні адрозніваюць карэляцыю ад прычынна-следчых сувязяў?"
+        ]
+      },
+      "en": {
+        "title": "Artificial intelligence and psychological well-being",
+        "summary": "Where does a useful tool end and reliance on a digital companion begin?",
+        "questions": [
+          "How is AI use related to loneliness and perceived social support?",
+          "What is known about AI, cognitive load and occupational burnout?",
+          "How do studies distinguish correlation from causality?"
+        ]
+      },
+      "status": "planned",
+      "tags": [
+        "technology",
+        "psychology",
+        "wellbeing"
+      ],
+      "date": "2027-01-01",
+      "lt": {
+        "title": "Dirbtinis intelektas ir psichologinė gerovė",
+        "summary": "Kur baigiasi naudingas įrankis ir prasideda priklausomybė nuo skaitmeninio pašnekovo?",
+        "questions": [
+          "Kaip DI naudojimas susijęs su vienišumo jausmu ir suvokiama socialine parama?",
+          "Kas žinoma apie DI sąsajas su kognityviniu krūviu ir profesiniu perdegimu?",
+          "Kaip tyrimuose atskiriama koreliacija nuo priežastinio ryšio?"
+        ]
+      }
+    },
+    {
+      "id": "creative-making",
+      "be": {
+        "title": "Творчасць як прастора самапазнання",
+        "summary": "Што можна даведацца пра эмоцыі і ўнутраны досвед праз працу з матэрыяламі?",
+        "questions": [
+          "Як ручная творчая праца звязана з увагай і эмацыйнай самарэгуляцыяй?",
+          "Чым адрозніваецца самастойная творчая практыка ад прафесійнай арт-тэрапіі?",
+          "Якія межы і этычныя пытанні неабходна ўлічваць?"
+        ]
+      },
+      "en": {
+        "title": "Making as a space for self-reflection",
+        "summary": "What might working with materials reveal about emotion and inner experience?",
+        "questions": [
+          "How does hands-on creative work relate to attention and emotion regulation?",
+          "How does a personal creative practice differ from professional art therapy?",
+          "What boundaries and ethical questions matter?"
+        ]
+      },
+      "status": "planned",
+      "tags": [
+        "creativity",
+        "psychology",
+        "art-therapy"
+      ],
+      "date": "2027-01-01",
+      "lt": {
+        "title": "Kūryba kaip savęs pažinimo erdvė",
+        "summary": "Ką darbas su medžiagomis gali atskleisti apie emocijas ir vidinę patirtį?",
+        "questions": [
+          "Kaip kūrybinis darbas rankomis susijęs su dėmesiu ir emocijų reguliavimu?",
+          "Kuo savarankiška kūrybinė praktika skiriasi nuo profesionalios meno terapijos?",
+          "Į kokias ribas ir etinius klausimus reikėtų atsižvelgti?"
+        ]
+      }
+    },
+    {
+      "id": "reading-evidence",
+      "be": {
+        "title": "Як чытаць псіхалагічныя даследаванні",
+        "summary": "Нататкі пра якасць доказаў, методыку і межы таго, што можна сцвярджаць.",
+        "questions": [
+          "Якія пытанні варта задаць да дызайну даследавання?",
+          "Як ацэньваць выбарку, памер эфекту і абмежаванні?",
+          "Як працаваць з сістэматычнымі аглядамі і супярэчлівымі вынікамі?"
+        ]
+      },
+      "en": {
+        "title": "How to read psychological research",
+        "summary": "Notes on evidence quality, research methods and the limits of what we can claim.",
+        "questions": [
+          "What questions should we ask about a study's design?",
+          "How should we assess samples, effect sizes and limitations?",
+          "How can we work with systematic reviews and conflicting findings?"
+        ]
+      },
+      "status": "planned",
+      "tags": [
+        "psychology",
+        "research"
+      ],
+      "date": "2027-01-01",
+      "lt": {
+        "title": "Kaip skaityti psichologinius tyrimus",
+        "summary": "Užrašai apie įrodymų kokybę, tyrimo metodiką ir teiginių pagrįstumo ribas.",
+        "questions": [
+          "Kokius klausimus verta užduoti apie tyrimo planą?",
+          "Kaip vertinti imtį, efekto dydį ir tyrimo ribotumus?",
+          "Kaip analizuoti sistemines apžvalgas ir prieštaringus tyrimų rezultatus?"
+        ]
+      }
+    }
+  ]
+}

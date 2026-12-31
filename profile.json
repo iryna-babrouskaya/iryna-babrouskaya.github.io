@@ -1,0 +1,19 @@
+{
+  "name": "Iryna Babrouskaya",
+  "role": "Senior Software Engineer",
+  "be": {
+    "summary": "Самастойна вывучаю псіхалогію і цікаўлюся ўплывам тэхналогій і творчасці на чалавека.",
+    "bio": "Маю досвед кіравання frontend-распрацоўкай, а зараз пашыраю свае інжынерныя кампетэнцыі ў напрамку full-stack распрацоўкі, у тым ліку з выкарыстаннем інструментаў ШІ. Паралельна самастойна вывучаю псіхалогію і даследую сувязі паміж тэхналогіямі, творчасцю і чалавечым досведам. У вольны час займаюся творчасцю."
+  },
+  "en": {
+    "summary": "I study psychology independently and explore how technology and creativity affect people.",
+    "bio": "Previously I led frontend development. Now I am expanding my engineering experience into full-stack development, including the use of AI tools. Alongside that, I study psychology independently and explore connections between technology, creativity and human experience. In my free time, I pursue creative projects."
+  },
+  "education": [],
+  "courses": [],
+  "certificates": [],
+  "lt": {
+    "summary": "Savarankiškai mokausi psichologijos ir domiuosi technologijų bei kūrybos poveikiu žmogui.",
+    "bio": "Turiu vadovavimo naudotojo sąsajų (frontend) kūrimui patirties, o dabar plečiu savo programinės įrangos kūrimo kompetencijas tiek naudotojo sąsajų, tiek serverio dalies (full-stack) srityse, taip pat pasitelkdama dirbtinio intelekto (DI) įrankius. Kartu savarankiškai mokausi psichologijos ir tyrinėju technologijų, kūrybos bei žmogaus patirties sąsajas. Laisvalaikiu užsiimu kūryba."
+  }
+}
