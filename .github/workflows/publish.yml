@@ -1,0 +1,50 @@
+name: Publish GitHub Pages
+on:
+  push:
+    branches: [main]
+    paths:
+      - site-config.json
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      release: ${{ steps.gate.outputs.release }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Require explicit release configuration
+        id: gate
+        run: |
+          node --input-type=module -e 'import fs from "node:fs"; const c=JSON.parse(fs.readFileSync("site-config.json","utf8")); if (!c.public) { console.log("Draft: publishing skipped."); fs.appendFileSync(process.env.GITHUB_OUTPUT,"release=false\n"); } else { if (c.baseUrl!=="https://iryna-babrouskaya.github.io" || c.showPlannedEntries !== false) throw Error("Release configuration invalid"); fs.appendFileSync(process.env.GITHUB_OUTPUT,"release=true\n"); }'
+      - name: Build and verify static release
+        if: steps.gate.outputs.release == 'true'
+        run: npm run build && npm run check
+      - name: Upload Pages artifact
+        if: steps.gate.outputs.release == 'true'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+  deploy:
+    if: needs.build.outputs.release == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

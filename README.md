@@ -21,9 +21,9 @@ Free hosted GoatCounter (https://www.goatcounter.com/) is prepared but disabled.
 6. Add Google Search Console for organic search impressions, clicks, queries and indexing once a public URL exists. None of these accounts or tokens has been created or activated.
 
 ## GitHub workflow
-The repository starts private. GitHub Actions validates a draft build; it does not deploy or enable GitHub Pages. Publishing will be configured separately after the author explicitly approves the final public content and destination.
+GitHub Actions validates each build. The separate Pages workflow only deploys when `site-config.json` changes to an explicitly public release, or when manually dispatched with that release configuration already set. It skips all publishing steps in draft mode. The repository owner must enable Pages (GitHub Actions source) before the approved release.
 
 ## Publish later
 Currently site-config.json is set to private draft: every page has noindex, nofollow and robots.txt blocks crawling. These directives do not provide access control; don't expose the draft publicly.
-Set `public` to true only with approval; set `baseUrl` to the final URL and `showPlannedEntries` to false if outlines should remain out of navigation. The build will generate canonical and alternate-language links and a sitemap for published articles. Unpublished outlines retain noindex, but should be removed from a deployment if they need confidentiality.
+Set `public` to true only with approval; set `baseUrl` to the final URL and `showPlannedEntries` to false if outlines should remain out of navigation. The build will generate canonical and alternate-language links and a sitemap for published articles. The public build excludes unpublished article pages completely. Draft source text still remains in Git history, so never add confidential material to a repository that will become public.
 The dist folder can be copied to any static web host, including GitHub Pages. Use a relative deployment and configure Pages only after the user approves publication. Do not copy secret settings into a public repo. Configure GoatCounter and review privacy notice separately; publishing does not automatically enable analytics.

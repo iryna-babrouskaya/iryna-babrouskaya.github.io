@@ -5,12 +5,16 @@ const root=resolve("dist");
 const walk=p=>readdirSync(p).flatMap(n=>statSync(join(p,n)).isDirectory()?walk(join(p,n)):[join(p,n)]);
 const pages=walk(root).filter(p=>p.endsWith(".html"));
 const languages=["be","en","lt"];
-const defaultLang=JSON.parse(readFileSync("site-config.json","utf8")).defaultLanguage||"en";
+const config=JSON.parse(readFileSync("site-config.json","utf8"));
+const defaultLang=config.defaultLanguage||"en";
+const entries=JSON.parse(readFileSync("content.json","utf8")).entries;
+const expectedEntries=entries.filter(e=>!config.public||e.status==="published");
+if(pages.length!==languages.length*(3+expectedEntries.length))throw Error("Unexpected number of built pages: "+pages.length);
 if(!readFileSync(join(root,"index.html"),"utf8").includes(`<html lang="${defaultLang}">`))throw Error("Incorrect default homepage language");
 if(existsSync(join(root,defaultLang,"index.html")))throw Error("Stale duplicate default-language route");
 for(const page of pages){
  const body=readFileSync(page,"utf8");
- if(!/<h1(?:\s[^>]*)?>/.test(body)||!body.includes('content="noindex,nofollow"'))throw Error("Missing heading or draft guard: "+page);
+ if(!/<h1(?:\s[^>]*)?>/.test(body)||!body.includes(config.public?'content="index,follow"':'content="noindex,nofollow"'))throw Error("Missing heading or indexing policy: "+page);
  const lang=body.match(/<html lang="([^"]+)"/)[1];
  const route=relative(root,dirname(page)).split(sep).filter(Boolean);
  const sub=lang===defaultLang?route:route.slice(1);
@@ -34,6 +38,14 @@ let requests=0;
 const ctx={window:{},location:{protocol:"https:",hostname:"draft.example"},navigator:{},document:{createElement(){requests++;return {setAttribute(){}};},head:{append(){}}}};
 vm.runInNewContext(readFileSync(join(root,"analytics-config.js"),"utf8"),ctx);
 vm.runInNewContext(readFileSync(join(root,"analytics.js"),"utf8"),ctx);
-if(requests)throw Error("Draft analytics made requests");
-if(!readFileSync(join(root,"robots.txt"),"utf8").includes("Disallow: /"))throw Error("Missing robots draft restriction");
-console.log("Passed: "+pages.length+" pages, relative links, language navigation, scripts, draft indexing guard, inactive analytics.");
+if(requests)throw Error("Analytics unexpectedly made requests to a draft host");
+const robots=readFileSync(join(root,"robots.txt"),"utf8");
+if(config.public){
+ if(!robots.includes("Allow: /")||robots.includes("Disallow: /"))throw Error("Incorrect public indexing policy");
+ const sitemap=readFileSync(join(root,"sitemap.xml"),"utf8");
+ for(const lang of languages){
+  const prefix=lang===defaultLang?[]:[lang];
+  for(const entry of entries.filter(e=>e.status!=="published"))if(existsSync(join(root,...prefix,"notes",entry.id,"index.html"))||sitemap.includes("/notes/"+entry.id+"/"))throw Error("Unpublished article in release: "+entry.id);
+ }
+}else if(!robots.includes("Disallow: /")||existsSync(join(root,"sitemap.xml")))throw Error("Incorrect draft indexing policy");
+console.log("Passed: "+pages.length+" pages, relative links, language navigation, scripts, "+(config.public?"release indexing and unpublished-content exclusion":"draft indexing guard")+", analytics inactive on draft hosts.");
