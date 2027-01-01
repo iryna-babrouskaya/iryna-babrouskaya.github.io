@@ -28,6 +28,11 @@ for(const page of pages){
  const route=relative(root,dirname(page)).split(sep).filter(Boolean);
  const sub=lang===defaultLang?route:route.slice(1);
  if(lang!==defaultLang&&route[0]!==lang)throw Error("Incorrect locale path: "+page);
+ if(sub.length===1&&sub[0]==="about"){
+  const profile=body.match(/<main class="([^"]*)"\s*>/)?.[1].split(/\s+/)||[];
+  if(!profile.includes("profile-detail")||profile.includes("profile-full-width")!==(config.layout?.profileFullWidth===true))throw Error("Incorrect profile layout: "+page);
+  if(!/<div class="profile-content">[\s\S]*<\/div><p class="author-note profile-disclaimer">[\s\S]*?<\/p><\/main><footer class="foot">/.test(body))throw Error("Profile disclaimer must follow profile content immediately before the footer: "+page);
+ }
  const nav=body.match(/<div class="languages"[^>]*>(.*?)<\/div>/s)?.[1];
  const switches=nav?[...nav.matchAll(/<a href="([^"]+)" lang="([^"]+)"[^>]*>([A-Z]{2})<\/a>/g)]:[];
  if(!languages.includes(lang)||switches.length!==languages.length||new Set(switches.map(m=>m[2])).size!==languages.length||!languages.every(l=>switches.some(m=>m[2]===l)))throw Error("Missing localized navigation: "+page);

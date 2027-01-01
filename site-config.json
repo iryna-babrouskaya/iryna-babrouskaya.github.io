@@ -15,7 +15,8 @@
     "publicTechnicalPreviewNotice": false
   },
   "layout": {
-    "bottomFooter": true
+    "bottomFooter": true,
+    "profileFullWidth": true
   },
   "themeColor": {
     "light": "#f0e9df",
