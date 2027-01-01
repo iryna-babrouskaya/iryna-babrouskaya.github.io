@@ -70,6 +70,8 @@ if(config.baseUrl){
  for(const lang of languages){
   const page=readFileSync(join(root,...(lang===defaultLang?[]:[lang]),"privacy","index.html"),"utf8");
   if(page.includes("https://www.goatcounter.com/help/privacy")!==analyticsEnabled)throw Error("Outdated analytics privacy notice: "+lang);
+  const previewNoticeVisible=!!(analyticsEnabled&&config.analytics.technicalPreview&&config.analytics.publicTechnicalPreviewNotice===true);
+  if(page.includes("?analytics=off")!==previewNoticeVisible||page.includes("?analytics=on")!==previewNoticeVisible)throw Error("Incorrect public technical preview notice: "+lang);
  }
 }
 const robots=readFileSync(join(root,"robots.txt"),"utf8");

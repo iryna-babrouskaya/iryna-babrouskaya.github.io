@@ -55,7 +55,7 @@ const previewNotice={
   "en": " For technical checks, the URL parameter ?analytics=off disables analytics in the current tab. This preference is stored in sessionStorage for the tab’s session; ?analytics=on clears it.",
   "lt": " Techninėms patikroms URL parametras ?analytics=off išjungia lankomumo analizę dabartiniame skirtuke. Ši nuostata saugoma sessionStorage skirtuko seanso metu; ?analytics=on ją pašalina."
 };
-if(analyticsEnabled)for(const lang of langs)t[lang].privacyText=analyticsPrivacy[lang]+(config.analytics.technicalPreview?previewNotice[lang]:"");
+if(analyticsEnabled)for(const lang of langs)t[lang].privacyText=analyticsPrivacy[lang]+(config.analytics.technicalPreview&&config.analytics.publicTechnicalPreviewNotice===true?previewNotice[lang]:"");
 function esc(s){return String(s).replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]))}
 function path(lang,sub=""){return (lang===defaultLang?"":lang+"/")+sub}
 function html(lang,sub="",title="",description="",body="",pageClass="",indexable=true){
