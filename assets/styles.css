@@ -1,17 +1,17 @@
 :root {
   color-scheme: light dark;
-  --bg: #e9ebe5;
-  --surface: #f1f2ed;
-  --ink: #303b33;
-  --muted: #48574d;
-  --accent: #355d4a;
-  --line: #bdc6b9;
-  --soft: #dce3d8;
-  --date: #3d4c42;
+  --bg: #f0e9df;
+  --surface: #f8f2e9;
+  --ink: #3b3029;
+  --muted: #625247;
+  --accent: #784b35;
+  --line: #cbbbac;
+  --soft: #e7dacc;
+  --date: #59473c;
   --date-opacity: .9;
-  --selection: #d1dfd1;
-  --tag-hover: #2c4f3e;
-  --shadow: #233d2d17;
+  --selection: #dfc7b1;
+  --tag-hover: #603b28;
+  --shadow: #49322417;
   --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 @media (prefers-color-scheme: dark) {
@@ -118,7 +118,7 @@ button.tag:hover { color: var(--tag-hover); text-decoration: underline; text-und
 @media (max-width: 710px) {
   .shell { width: calc(100% - 36px) }
   .top { gap: 12px; min-height: 0; flex-wrap: wrap; padding: 15px 0 12px }
-  .brand { font-size: 1.65rem; flex: 1 1 100% }
+  .brand { font-size: clamp(1.8rem, 7.8vw, 1.9rem); font-weight: 600; flex: 1 1 100% }
   .menu { gap: 18px; flex: 1 1 100%; width: 100%; min-width: 0; flex-wrap: nowrap }
   .languages { padding-left: 14px; gap: 10px }
   .journal { padding-top: 17px }
