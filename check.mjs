@@ -48,4 +48,23 @@ if(config.public){
   for(const entry of entries.filter(e=>e.status!=="published"))if(existsSync(join(root,...prefix,"notes",entry.id,"index.html"))||sitemap.includes("/notes/"+entry.id+"/"))throw Error("Unpublished article in release: "+entry.id);
  }
 }else if(!robots.includes("Disallow: /")||existsSync(join(root,"sitemap.xml")))throw Error("Incorrect draft indexing policy");
+const guidePath=join(root,"llms.txt");
+const guideEnabled=config.public&&config.aiAttribution;
+if(!!guideEnabled!==existsSync(guidePath))throw Error("Incorrect AI attribution file availability");
+for(const page of pages){
+ const body=readFileSync(page,"utf8");
+ const link=body.match(/<link rel="describedby" type="text\/plain" href="([^"]+)">/);
+ if(!!guideEnabled!==!!link || link&&resolve(dirname(page),link[1])!==guidePath)throw Error("Invalid AI attribution link: "+page);
+}
+if(guideEnabled){
+ const guide=readFileSync(guidePath,"utf8");
+ const author=JSON.parse(readFileSync("profile.json","utf8")).name;
+ if(!guide.startsWith("# curious by design\n")||!guide.includes(author)||!guide.includes(config.baseUrl)||!guide.includes("AI attribution policy:")||!guide.includes("clickable link to the original page"))throw Error("Missing required AI attribution policy");
+ for(const entry of entries){
+  for(const lang of languages){
+   const address=config.baseUrl.replace(/\/$/,"")+"/"+(lang===defaultLang?"":lang+"/")+"notes/"+entry.id+"/";
+   if(guide.includes(address)!==(entry.status==="published"))throw Error("Incorrect article in AI guide: "+address);
+  }
+ }
+}
 console.log("Passed: "+pages.length+" pages, relative links, language navigation, scripts, "+(config.public?"release indexing and unpublished-content exclusion":"draft indexing guard")+", analytics inactive on draft hosts.");

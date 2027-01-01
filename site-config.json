@@ -3,5 +3,6 @@
   "baseUrl": "https://iryna-babrouskaya.github.io",
   "showPlannedEntries": false,
   "hideDemoEntries": true,
-  "defaultLanguage": "en"
+  "defaultLanguage": "en",
+  "aiAttribution": true
 }
