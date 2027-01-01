@@ -1,10 +1,13 @@
 import {readdirSync,readFileSync,existsSync,statSync} from "node:fs";
 import {join,dirname,resolve,relative,sep} from "node:path";
 import vm from "node:vm";
+import {createHash} from "node:crypto";
 const root=resolve("dist");
 const walk=p=>readdirSync(p).flatMap(n=>statSync(join(p,n)).isDirectory()?walk(join(p,n)):[join(p,n)]);
 const languages=["be","en","lt"];
 const config=JSON.parse(readFileSync("site-config.json","utf8"));
+const styles=readFileSync(join(root,"styles.css"));
+const cssVersion=createHash("sha256").update(styles).digest("hex").slice(0,12);
 const googlePath=config.googleVerificationFile?join(root,config.googleVerificationFile):null;
 const pages=walk(root).filter(p=>p.endsWith(".html")&&p!==googlePath);
 const defaultLang=config.defaultLanguage||"en";
@@ -17,6 +20,9 @@ for(const page of pages){
  const body=readFileSync(page,"utf8");
  if(!/<h1(?:\s[^>]*)?>/.test(body)||!body.includes(config.public?'content="index,follow"':'content="noindex,nofollow"'))throw Error("Missing heading or indexing policy: "+page);
  const lang=body.match(/<html lang="([^"]+)"/)[1];
+ const stylesheet=body.match(/<link rel="stylesheet" href="([^"]+)">/)?.[1];
+ if(!stylesheet?.endsWith("styles.css?v="+cssVersion))throw Error("Stale stylesheet version: "+page);
+ for(const scheme of ["light","dark"])if(config.themeColor?.[scheme]&&(!styles.toString().includes("--bg: "+config.themeColor[scheme]+";")||!body.includes(`content="${config.themeColor[scheme]}" media="(prefers-color-scheme: ${scheme})"`)))throw Error("Theme color mismatch: "+page);
  const bodyClasses=body.match(/<body class="([^"]*)"/)?.[1].split(/\s+/)||[];
  if(bodyClasses.includes("footer-at-bottom")!==(config.layout?.bottomFooter===true))throw Error("Incorrect footer layout class: "+page);
  const route=relative(root,dirname(page)).split(sep).filter(Boolean);
@@ -32,7 +38,7 @@ for(const page of pages){
  if((nav.match(/aria-current="true"/g)||[]).length!==1||!switches.find(m=>m[2]===lang)[0].includes('aria-current="true"'))throw Error("Incorrect active language: "+page);
  for(const [,target] of body.matchAll(/(?:href|src)="([^"]+)"/g)){
   if(/^https?:|^#/.test(target))continue;
-  const local=target.split("#")[0],p=resolve(dirname(page),local||".");
+  const local=target.split(/[?#]/)[0],p=resolve(dirname(page),local||".");
   if(!p.startsWith(root)||!existsSync(p)||statSync(p).isDirectory()&&!existsSync(join(p,"index.html")))throw Error("Broken URL: "+page+" "+target);
  }
 }

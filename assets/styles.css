@@ -1,16 +1,17 @@
 :root {
   color-scheme: light dark;
-  --bg: #faf9f2;
-  --surface: #fffef9;
-  --ink: #18251e;
-  --muted: #38483e;
-  --accent: #1b4f38;
-  --line: #c7d0c3;
-  --soft: #e9eee2;
-  --date: #34443a;
-  --selection: #d8e6d5;
-  --tag-hover: #153f2c;
-  --shadow: #18251e17;
+  --bg: #e9ebe5;
+  --surface: #f1f2ed;
+  --ink: #303b33;
+  --muted: #48574d;
+  --accent: #355d4a;
+  --line: #bdc6b9;
+  --soft: #dce3d8;
+  --date: #3d4c42;
+  --date-opacity: .9;
+  --selection: #d1dfd1;
+  --tag-hover: #2c4f3e;
+  --shadow: #233d2d17;
   --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 @media (prefers-color-scheme: dark) {
@@ -23,6 +24,7 @@
     --line: #36465d;
     --soft: #21334b;
     --date: #c4cfdf;
+    --date-opacity: .76;
     --selection: #304b70;
     --tag-hover: #bdd9ff;
     --shadow: #00000055;
@@ -79,7 +81,7 @@ button { font: inherit }
 .entry-title { font: 650 1.19rem/1.33 var(--sans); letter-spacing: -.015em; margin: 0; color: var(--ink); min-width: 0; overflow-wrap: anywhere }
 .entry-title a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px }
 .entry-title a:hover { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px }
-.entry-date { color: var(--date); opacity: .76; font-size: .84rem; white-space: nowrap; flex-shrink: 0; font-variant-numeric: tabular-nums }
+.entry-date { color: var(--date); opacity: var(--date-opacity); font-size: .84rem; white-space: nowrap; flex-shrink: 0; font-variant-numeric: tabular-nums }
 .entry-desc { color: var(--muted); font-size: 1rem; line-height: 1.5; margin: 8px 0 2px }
 .entry-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 10px }
 .tag { display: inline-flex; align-items: center; color: var(--accent); background: transparent; border: 0; border-radius: 0; padding: 0; font-size: .875rem; font-weight: 500; line-height: 1.5 }

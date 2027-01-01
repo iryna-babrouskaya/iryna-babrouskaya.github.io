@@ -16,5 +16,9 @@
   },
   "layout": {
     "bottomFooter": true
+  },
+  "themeColor": {
+    "light": "#e9ebe5",
+    "dark": "#101722"
   }
 }
