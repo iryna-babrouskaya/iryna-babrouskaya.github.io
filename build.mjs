@@ -50,7 +50,12 @@ const privacyMeta={
   "en": "Privacy and visit statistics on curious by design.",
   "lt": "„curious by design“ privatumas ir lankomumo statistika."
 };
-if(analyticsEnabled)for(const lang of langs)t[lang].privacyText=analyticsPrivacy[lang];
+const previewNotice={
+  "be": " Для тэхнічных праверак можна выключыць аналітыку ў бягучай укладцы параметрам URL ?analytics=off. Гэтая настройка захоўваецца ў sessionStorage на час сесіі ўкладкі; ?analytics=on скідае яе.",
+  "en": " For technical checks, the URL parameter ?analytics=off disables analytics in the current tab. This preference is stored in sessionStorage for the tab’s session; ?analytics=on clears it.",
+  "lt": " Techninėms patikroms URL parametras ?analytics=off išjungia lankomumo analizę dabartiniame skirtuke. Ši nuostata saugoma sessionStorage skirtuko seanso metu; ?analytics=on ją pašalina."
+};
+if(analyticsEnabled)for(const lang of langs)t[lang].privacyText=analyticsPrivacy[lang]+(config.analytics.technicalPreview?previewNotice[lang]:"");
 function esc(s){return String(s).replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]))}
 function path(lang,sub=""){return (lang===defaultLang?"":lang+"/")+sub}
 function html(lang,sub="",title="",description="",body="",pageClass="",indexable=true){
@@ -67,7 +72,7 @@ function save(lang,sub,doc){const dir=join("dist",path(lang,sub));mkdirSync(dir,
 rmSync("dist",{recursive:true,force:true});
 cpSync("assets","dist",{recursive:true});
 // Runtime config is generated from the release settings, not enabled on draft builds.
-writeFileSync("dist/analytics-config.js","window.FIELD_NOTES_ANALYTICS = "+JSON.stringify({enabled:!!analyticsEnabled,siteCode:analyticsEnabled?config.analytics.siteCode:"",productionHosts:analyticsEnabled?[new URL(config.baseUrl).hostname]:[]},null,2)+";\n");
+writeFileSync("dist/analytics-config.js","window.FIELD_NOTES_ANALYTICS = "+JSON.stringify({enabled:!!analyticsEnabled,siteCode:analyticsEnabled?config.analytics.siteCode:"",productionHosts:analyticsEnabled?[new URL(config.baseUrl).hostname]:[],technicalPreview:!!(analyticsEnabled&&config.analytics.technicalPreview)},null,2)+";\n");
 const tagOrder=["psychology","technology","creativity","research","wellbeing","art-therapy"];
 for(const e of content.entries) {
   for(const lang of langs) if(!e[lang]?.title||!e[lang]?.summary||(e.status!=="published"&&!Array.isArray(e[lang]?.questions)))throw Error("Missing localized article: "+e.id+" / "+lang);

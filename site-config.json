@@ -10,6 +10,7 @@
   "analytics": {
     "enabled": true,
     "provider": "goatcounter",
-    "siteCode": "curious-by-design"
+    "siteCode": "curious-by-design",
+    "technicalPreview": true
   }
 }

@@ -35,9 +35,14 @@ for(const page of pages){
  }
 }
 for(const f of ["site.js","analytics.js","analytics-config.js"])new vm.Script(readFileSync(join(root,f),"utf8"));
-function runAnalytics(hostname,protocol="https:",navigator={}){
+function runAnalytics(hostname,protocol="https:",navigator={},search="",stored=new Map(),storageBlocked=false){
  const scripts=[];
- const ctx={window:{},location:{protocol,hostname},navigator,document:{createElement(){return {attrs:{},setAttribute(key,value){this.attrs[key]=value}};},head:{append(script){scripts.push(script)}}}};
+ const sessionStorage={
+  getItem(key){if(storageBlocked)throw Error("blocked");return stored.get(key)??null;},
+  setItem(key,value){if(storageBlocked)throw Error("blocked");stored.set(key,value);},
+  removeItem(key){if(storageBlocked)throw Error("blocked");stored.delete(key);}
+ };
+ const ctx={window:{},location:{protocol,hostname,search},navigator,URLSearchParams,sessionStorage,document:{createElement(){return {attrs:{},setAttribute(key,value){this.attrs[key]=value}};},head:{append(script){scripts.push(script)}}}};
  for(const f of ["analytics-config.js","analytics.js"])vm.runInNewContext(readFileSync(join(root,f),"utf8"),ctx);
  return scripts;
 }
@@ -49,6 +54,17 @@ if(config.baseUrl){
  if(scripts.length!==(analyticsEnabled?1:0))throw Error("Unexpected production analytics loader");
  if(analyticsEnabled&&(scripts[0].attrs["data-goatcounter"]!=="https://"+config.analytics.siteCode+".goatcounter.com/count"||scripts[0].src!=="https://gc.zgo.at/count.js"||!scripts[0].async))throw Error("Incorrect GoatCounter integration");
  if(runAnalytics(host,"http:").length||runAnalytics(host,"https:",{doNotTrack:"1"}).length||runAnalytics(host,"https:",{globalPrivacyControl:true}).length)throw Error("Privacy guard failed");
+ if(analyticsEnabled&&config.analytics.technicalPreview){
+  const stored=new Map();
+  if(runAnalytics(host,"https:",{},"?analytics=off",stored).length)throw Error("Technical preview sent analytics");
+  if(runAnalytics(host,"https:",{},"",stored).length)throw Error("Preview preference was lost on navigation");
+  if(runAnalytics(host,"https:",{},"",new Map()).length!==1)throw Error("Independent visitor incorrectly excluded");
+  if(runAnalytics(host,"https:",{},"?utm_source=chatgpt.com",new Map()).length!==1)throw Error("AI referral incorrectly excluded");
+  if(runAnalytics(host,"https:",{},"?analytics=on",stored).length!==1||runAnalytics(host,"https:",{},"",stored).length!==1)throw Error("Preview did not reset");
+  if(runAnalytics(host,"https:",{doNotTrack:"1"},"?analytics=on",stored).length||runAnalytics(host,"https:",{globalPrivacyControl:true},"?analytics=on",stored).length)throw Error("Preview reset overrode privacy preferences");
+  if(runAnalytics(host,"https:",{},"?analytics=off",new Map(),true).length)throw Error("Explicit preview failed without storage");
+ }
+
  for(const lang of languages){
   const page=readFileSync(join(root,...(lang===defaultLang?[]:[lang]),"privacy","index.html"),"utf8");
   if(page.includes("https://www.goatcounter.com/help/privacy")!==analyticsEnabled)throw Error("Outdated analytics privacy notice: "+lang);
