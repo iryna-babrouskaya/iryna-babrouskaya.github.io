@@ -67,4 +67,8 @@ if(guideEnabled){
   }
  }
 }
+const bingPath=join(root,"BingSiteAuth.xml");
+const bingEnabled=!!(config.public&&config.bingVerification);
+if(bingEnabled!==existsSync(bingPath))throw Error("Incorrect Bing verification file availability");
+if(bingEnabled&&!readFileSync(bingPath).equals(readFileSync("BingSiteAuth.xml")))throw Error("Bing verification file changed during build");
 console.log("Passed: "+pages.length+" pages, relative links, language navigation, scripts, "+(config.public?"release indexing and unpublished-content exclusion":"draft indexing guard")+", analytics inactive on draft hosts.");

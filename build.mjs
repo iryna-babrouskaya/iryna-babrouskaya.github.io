@@ -69,3 +69,6 @@ writeFileSync("dist/robots.txt",config.public?"User-agent: *\nAllow: /\n"+(confi
 if(config.public&&config.baseUrl){const urls=langs.flatMap(l=>[path(l),path(l,"about/"),path(l,"privacy/"),...content.entries.filter(e=>e.status==="published").map(e=>path(l,"notes/"+e.id+"/"))]);writeFileSync("dist/sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(p=>`<url><loc>${esc(config.baseUrl.replace(/\/$/,"")+"/"+p)}</loc></url>`).join("")}</urlset>`)}
 
 if(config.public&&config.aiAttribution)writeAiGuide({brand,author:profile.name,baseUrl:config.baseUrl,defaultLanguage:defaultLang,entries:content.entries});
+
+// Publish the owner-provided Bing verification file unchanged.
+if(config.public&&config.bingVerification)cpSync("BingSiteAuth.xml","dist/BingSiteAuth.xml");

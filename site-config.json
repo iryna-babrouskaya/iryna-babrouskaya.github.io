@@ -4,5 +4,6 @@
   "showPlannedEntries": false,
   "hideDemoEntries": true,
   "defaultLanguage": "en",
-  "aiAttribution": true
+  "aiAttribution": true,
+  "bingVerification": true
 }
