@@ -1,7 +1,7 @@
 {
-  "public": false,
-  "baseUrl": "",
-  "showPlannedEntries": true,
+  "public": true,
+  "baseUrl": "https://iryna-babrouskaya.github.io",
+  "showPlannedEntries": false,
   "hideDemoEntries": true,
   "defaultLanguage": "en"
 }
