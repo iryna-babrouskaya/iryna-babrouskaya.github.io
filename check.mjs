@@ -3,9 +3,10 @@ import {join,dirname,resolve,relative,sep} from "node:path";
 import vm from "node:vm";
 const root=resolve("dist");
 const walk=p=>readdirSync(p).flatMap(n=>statSync(join(p,n)).isDirectory()?walk(join(p,n)):[join(p,n)]);
-const pages=walk(root).filter(p=>p.endsWith(".html"));
 const languages=["be","en","lt"];
 const config=JSON.parse(readFileSync("site-config.json","utf8"));
+const googlePath=config.googleVerificationFile?join(root,config.googleVerificationFile):null;
+const pages=walk(root).filter(p=>p.endsWith(".html")&&p!==googlePath);
 const defaultLang=config.defaultLanguage||"en";
 const entries=JSON.parse(readFileSync("content.json","utf8")).entries;
 const expectedEntries=entries.filter(e=>!config.public||e.status==="published");
@@ -34,11 +35,25 @@ for(const page of pages){
  }
 }
 for(const f of ["site.js","analytics.js","analytics-config.js"])new vm.Script(readFileSync(join(root,f),"utf8"));
-let requests=0;
-const ctx={window:{},location:{protocol:"https:",hostname:"draft.example"},navigator:{},document:{createElement(){requests++;return {setAttribute(){}};},head:{append(){}}}};
-vm.runInNewContext(readFileSync(join(root,"analytics-config.js"),"utf8"),ctx);
-vm.runInNewContext(readFileSync(join(root,"analytics.js"),"utf8"),ctx);
-if(requests)throw Error("Analytics unexpectedly made requests to a draft host");
+function runAnalytics(hostname,protocol="https:",navigator={}){
+ const scripts=[];
+ const ctx={window:{},location:{protocol,hostname},navigator,document:{createElement(){return {attrs:{},setAttribute(key,value){this.attrs[key]=value}};},head:{append(script){scripts.push(script)}}}};
+ for(const f of ["analytics-config.js","analytics.js"])vm.runInNewContext(readFileSync(join(root,f),"utf8"),ctx);
+ return scripts;
+}
+const analyticsEnabled=!!(config.public&&config.analytics?.enabled===true);
+if(runAnalytics("draft.example").length||runAnalytics("localhost").length)throw Error("Analytics unexpectedly loaded outside the production host");
+if(config.baseUrl){
+ const host=new URL(config.baseUrl).hostname;
+ const scripts=runAnalytics(host);
+ if(scripts.length!==(analyticsEnabled?1:0))throw Error("Unexpected production analytics loader");
+ if(analyticsEnabled&&(scripts[0].attrs["data-goatcounter"]!=="https://"+config.analytics.siteCode+".goatcounter.com/count"||scripts[0].src!=="https://gc.zgo.at/count.js"||!scripts[0].async))throw Error("Incorrect GoatCounter integration");
+ if(runAnalytics(host,"http:").length||runAnalytics(host,"https:",{doNotTrack:"1"}).length||runAnalytics(host,"https:",{globalPrivacyControl:true}).length)throw Error("Privacy guard failed");
+ for(const lang of languages){
+  const page=readFileSync(join(root,...(lang===defaultLang?[]:[lang]),"privacy","index.html"),"utf8");
+  if(page.includes("https://www.goatcounter.com/help/privacy")!==analyticsEnabled)throw Error("Outdated analytics privacy notice: "+lang);
+ }
+}
 const robots=readFileSync(join(root,"robots.txt"),"utf8");
 if(config.public){
  if(!robots.includes("Allow: /")||robots.includes("Disallow: /"))throw Error("Incorrect public indexing policy");
@@ -71,4 +86,7 @@ const bingPath=join(root,"BingSiteAuth.xml");
 const bingEnabled=!!(config.public&&config.bingVerification);
 if(bingEnabled!==existsSync(bingPath))throw Error("Incorrect Bing verification file availability");
 if(bingEnabled&&!readFileSync(bingPath).equals(readFileSync("BingSiteAuth.xml")))throw Error("Bing verification file changed during build");
+const googleEnabled=!!(config.public&&googlePath);
+if(googlePath&&(existsSync(googlePath)!==googleEnabled))throw Error("Incorrect Google verification file availability");
+if(googleEnabled&&!readFileSync(googlePath).equals(readFileSync(config.googleVerificationFile)))throw Error("Google verification file changed during build");
 console.log("Passed: "+pages.length+" pages, relative links, language navigation, scripts, "+(config.public?"release indexing and unpublished-content exclusion":"draft indexing guard")+", analytics inactive on draft hosts.");

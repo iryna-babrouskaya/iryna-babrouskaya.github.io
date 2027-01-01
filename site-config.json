@@ -5,5 +5,11 @@
   "hideDemoEntries": true,
   "defaultLanguage": "en",
   "aiAttribution": true,
-  "bingVerification": true
+  "bingVerification": true,
+  "googleVerificationFile": "googlec50128b5a59a573f.html",
+  "analytics": {
+    "enabled": true,
+    "provider": "goatcounter",
+    "siteCode": "curious-by-design"
+  }
 }

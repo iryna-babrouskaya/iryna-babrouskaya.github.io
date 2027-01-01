@@ -5,6 +5,10 @@ const content=JSON.parse(readFileSync("content.json","utf8"));
 const config=JSON.parse(readFileSync("site-config.json","utf8"));
 const profile=JSON.parse(readFileSync("profile.json","utf8"));
 const brand="curious by design";
+const analyticsEnabled=config.public&&config.analytics?.enabled===true;
+if(analyticsEnabled&&(config.analytics.provider!=="goatcounter"||!/^[a-z0-9][a-z0-9-]*$/.test(config.analytics.siteCode||"")))throw Error("Invalid analytics configuration");
+const googleFile=config.googleVerificationFile;
+if(googleFile&&!/^google[a-f0-9]+\.html$/.test(googleFile))throw Error("Invalid Google verification filename");
 if(config.public && (config.showPlannedEntries || !/^https:\/\//.test(config.baseUrl)))throw Error("Public release requires a HTTPS base URL and no planned entries");
 const demoHidden=config.hideDemoEntries && !content.entries.some(e=>e.status==="published");
 const notesAnchor=demoHidden?"":"#notes";
@@ -22,6 +26,31 @@ be:{home:"Нататкі",about:"Пра мяне",privacy:"Прыватнасц�
 en:{home:"Notes",about:"About",privacy:"Privacy",label:"A personal creative journal",hero:"Psychology, technology and creativity",lead:"Literature reviews, learning notes and questions for further research",asideTitle:"A curious perspective",aside:"From engineering thinking to understanding people.",entries:"Notes & research",all:"All",psychology:"Psychology",technology:"Technology",creativity:"Creativity",wellbeing:"Well-being",research:"Research methods","art-therapy":"Art therapy",planned:"Planned",dateLabel:"Illustrative date",more:"More tags",starLabel:"About the author and the scope of this blog",note:"Draft article outlines. Dates are illustrative.",empty:"Articles will appear here when they are ready.",aboutTitle:"About me",aboutFirst:"Frontend engineer exploring psychology and the ways technology and creativity shape human experience.",aboutSecond:"This blog documents my learning journey and is not a source of professional psychological advice.",back:"All notes",draft:"Article outline. This is not a completed study or published article.",questions:"Research questions",sources:"References",sourcesText:"Verified references and a bibliography will be added after reading and research.",privacyTitle:"Privacy",privacyText:"Analytics are currently disabled. GoatCounter may be enabled in the future for aggregate visit, page and referral statistics. There are no advertising trackers. This notice will be reviewed before analytics are enabled.",desc:"A personal research journal on psychology, technology and creativity."},
 lt:{"home":"Užrašai","about":"Apie mane","privacy":"Privatumas","label":"Asmeninis kūrybos dienoraštis","hero":"Psichologija, technologijos ir kūryba","lead":"Mokslinės literatūros apžvalgos, mokymosi užrašai ir tyrimų klausimai","asideTitle":"Smalsumo žvilgsnis","aside":"Nuo inžinerinio mąstymo iki žmogaus supratimo.","entries":"Užrašai ir tyrimai","all":"Visi","psychology":"Psichologija","technology":"Technologijos","creativity":"Kūryba","wellbeing":"Gerovė","research":"Tyrimų metodika","art-therapy":"Meno terapija","planned":"Planuojama","dateLabel":"Pavyzdinė data","more":"Daugiau žymų","starLabel":"Apie autorę ir tinklaraščio ribas","note":"Straipsnių planų juodraščiai. Datos pavyzdinės.","empty":"Čia bus skelbiami parengti straipsniai.","aboutTitle":"Apie mane","aboutFirst":"Programinės įrangos inžinierė. Domiuosi psichologija ir technologijų bei kūrybos poveikiu žmogui.","aboutSecond":"Šis tinklaraštis atspindi mano mokymosi kelią ir nėra profesionali psichologinė pagalba.","back":"Visi užrašai","draft":"Straipsnio planas. Tai dar nėra baigtas tyrimas ar publikacija.","questions":"Tyrimo klausimai","sources":"Šaltiniai","sourcesText":"Patikrinti šaltiniai ir literatūros sąrašas bus pridėti išnagrinėjus temą.","privacyTitle":"Privatumas","privacyText":"Lankomumo analizė šiuo metu išjungta. Ateityje gali būti įjungta „GoatCounter“ suvestinei apsilankymų, puslapių peržiūrų ir nukreipimo šaltinių statistikai rinkti. Svetainėje nenaudojamos reklamos sekimo priemonės. Prieš įjungiant lankomumo analizę, šis pranešimas bus patikslintas.","desc":"Asmeninis tyrinėjimų dienoraštis apie psichologiją, technologijas ir kūrybą."}
 };
+const analyticsPrivacy={
+  "be": "Блог выкарыстоўвае GoatCounter для статыстыкі наведванняў і разумення таго, як чытачы знаходзяць сайт. Сэрвіс можа збіраць шляхі старонак, крыніцы пераходаў, прыблізную краіну, браўзер, аперацыйную сістэму, мову і шырыню экрана. Па змаўчанні статыстыка агрэгаваная; IP-адрас і User-Agent часова апрацоўваюцца ў памяці да 8 гадзін для адрознення паўторных наведванняў і не захоўваюцца ў базе ў зыходным выглядзе. Аналітыка не выкарыстоўвае cookies або рэкламныя ідэнтыфікатары. Мы не загружаем яе, калі браўзер перадае Do Not Track або Global Privacy Control. GitHub Pages можа запісваць IP-адрасы наведвальнікаў для забеспячэння бяспекі.",
+  "en": "This blog uses GoatCounter to measure visits and understand how readers discover the site. The service may collect page paths, referral sources, approximate country, browser, operating system, language and screen width. Statistics are aggregated by default; IP addresses and full user-agent strings are processed temporarily in memory for up to eight hours to distinguish repeat visits, not stored in the database in their original form. Analytics does not use cookies or advertising identifiers. We do not load analytics when the browser signals Do Not Track or Global Privacy Control. GitHub Pages may log visitors’ IP addresses for security purposes.",
+  "lt": "Šiame tinklaraštyje naudojama „GoatCounter“ lankomumo statistikai ir tam, kad suprastume, kaip skaitytojai randa svetainę. Paslauga gali rinkti puslapių kelius, nukreipimo šaltinius, apytikslę šalį, naršyklę, operacinę sistemą, kalbą ir ekrano plotį. Pagal numatytuosius nustatymus statistika kaupiama suvestine forma; IP adresai ir visos naudotojo agento (User-Agent) eilutės iki 8 valandų laikinai apdorojami atmintyje, kad būtų galima atskirti pasikartojančius apsilankymus, tačiau duomenų bazėje originalia forma nesaugomi. Lankomumo analizė nenaudoja slapukų ar reklamos identifikatorių. Analizės neįjungiame, kai naršyklė perduoda „Do Not Track“ arba „Global Privacy Control“ signalą. „GitHub Pages“ gali registruoti lankytojų IP adresus saugumo tikslais."
+};
+const privacyLinkLabels={
+  "be": [
+    "Палітыка прыватнасці GoatCounter",
+    "Прыватнасць GitHub"
+  ],
+  "en": [
+    "GoatCounter privacy policy",
+    "GitHub privacy statement"
+  ],
+  "lt": [
+    "„GoatCounter“ privatumo politika",
+    "„GitHub“ privatumo pareiškimas"
+  ]
+};
+const privacyMeta={
+  "be": "Прыватнасць і статыстыка наведванняў блога curious by design.",
+  "en": "Privacy and visit statistics on curious by design.",
+  "lt": "„curious by design“ privatumas ir lankomumo statistika."
+};
+if(analyticsEnabled)for(const lang of langs)t[lang].privacyText=analyticsPrivacy[lang];
 function esc(s){return String(s).replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]))}
 function path(lang,sub=""){return (lang===defaultLang?"":lang+"/")+sub}
 function html(lang,sub="",title="",description="",body="",pageClass="",indexable=true){
@@ -37,6 +66,8 @@ function save(lang,sub,doc){const dir=join("dist",path(lang,sub));mkdirSync(dir,
 // Rebuild the static output from source assets; never retain obsolete routes.
 rmSync("dist",{recursive:true,force:true});
 cpSync("assets","dist",{recursive:true});
+// Runtime config is generated from the release settings, not enabled on draft builds.
+writeFileSync("dist/analytics-config.js","window.FIELD_NOTES_ANALYTICS = "+JSON.stringify({enabled:!!analyticsEnabled,siteCode:analyticsEnabled?config.analytics.siteCode:"",productionHosts:analyticsEnabled?[new URL(config.baseUrl).hostname]:[]},null,2)+";\n");
 const tagOrder=["psychology","technology","creativity","research","wellbeing","art-therapy"];
 for(const e of content.entries) {
   for(const lang of langs) if(!e[lang]?.title||!e[lang]?.summary||(e.status!=="published"&&!Array.isArray(e[lang]?.questions)))throw Error("Missing localized article: "+e.id+" / "+lang);
@@ -63,7 +94,7 @@ for (const lang of langs){
   return `<section class="profile-section"><h2>${profileSections[key]}</h2>${list.length?`<div class="credentials">${list.map(item=>{const d=item[lang]||item;const url=item.url&&/^https?:\/\//.test(item.url)?item.url:null;return `<div class="entry"><div class="entry-top"><h3 class="entry-title">${url?`<a href="${esc(url)}">${esc(d.title)}</a>`:esc(d.title)}</h3>${item.date?`<time class="entry-date" datetime="${esc(item.date)}">${esc(item.date)}</time>`:""}</div>${d.institution?`<p class="entry-desc">${esc(d.institution)}</p>`:""}</div>`}).join("")}</div>`:`<p class="profile-empty">${profileSections.empty}</p>`}</section>`;
  }).join("");
  save(lang,"about/",html(lang,"about/",v.aboutTitle,profile[lang].summary,`<main class="article profile-detail"><a href="../${notesAnchor}" class="back"><span class="back-icon" aria-hidden="true">←</span><span class="back-label">${v.back}</span></a><h1>${esc(profile.name)}</h1><p class="profile-role">${esc(profile.role)}</p><p>${esc(profile[lang].bio)}</p>${qualifications}<p class="author-note profile-disclaimer"><span class="about-star" aria-hidden="true">*</span> ${v.aboutSecond}</p></main>`,"detail"));
- save(lang,"privacy/",html(lang,"privacy/",v.privacyTitle,v.privacyText,`<main class="article"><a href="../${notesAnchor}" class="back"><span class="back-icon" aria-hidden="true">←</span><span class="back-label">${v.back}</span></a><h1>${v.privacyTitle}</h1><p>${v.privacyText}</p></main>`));
+ save(lang,"privacy/",html(lang,"privacy/",v.privacyTitle,analyticsEnabled?privacyMeta[lang]:v.privacyText,`<main class="article"><a href="../${notesAnchor}" class="back"><span class="back-icon" aria-hidden="true">←</span><span class="back-label">${v.back}</span></a><h1>${v.privacyTitle}</h1><p>${esc(v.privacyText)}</p>${analyticsEnabled?`<ul><li><a href="https://www.goatcounter.com/help/privacy">${esc(privacyLinkLabels[lang][0])}</a></li><li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">${esc(privacyLinkLabels[lang][1])}</a></li></ul>`:""}</main>`));
 }
 writeFileSync("dist/robots.txt",config.public?"User-agent: *\nAllow: /\n"+(config.baseUrl?`Sitemap: ${config.baseUrl.replace(/\/$/,"")}/sitemap.xml\n`:""):"User-agent: *\nDisallow: /\n");
 if(config.public&&config.baseUrl){const urls=langs.flatMap(l=>[path(l),path(l,"about/"),path(l,"privacy/"),...content.entries.filter(e=>e.status==="published").map(e=>path(l,"notes/"+e.id+"/"))]);writeFileSync("dist/sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(p=>`<url><loc>${esc(config.baseUrl.replace(/\/$/,"")+"/"+p)}</loc></url>`).join("")}</urlset>`)}
@@ -72,3 +103,6 @@ if(config.public&&config.aiAttribution)writeAiGuide({brand,author:profile.name,b
 
 // Publish the owner-provided Bing verification file unchanged.
 if(config.public&&config.bingVerification)cpSync("BingSiteAuth.xml","dist/BingSiteAuth.xml");
+
+// Preserve Google Search Console verification filename and bytes exactly.
+if(config.public&&googleFile)cpSync(googleFile,join("dist",googleFile));
