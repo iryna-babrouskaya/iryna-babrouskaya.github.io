@@ -38,6 +38,13 @@ a:hover { color: var(--accent) }
 button { font: inherit }
 ::selection { background: var(--selection); color: var(--ink) }
 .shell { width: min(940px, calc(100% - 64px)); margin-inline: auto }
+/* Keep the footer in normal document flow, filling short viewports. */
+.footer-at-bottom .shell { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; min-height: 100vh; min-height: 100dvh }
+.footer-at-bottom .journal { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr }
+.footer-at-bottom .journal > .intro { grid-row: 1 }
+.footer-at-bottom .journal > .section { grid-row: 2 }
+.footer-at-bottom .journal > .about { grid-row: 3; align-self: end }
+.footer-at-bottom .article { width: 100% }
 .top { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid var(--line); padding: 18px 0 }
 .brand { font: italic 400 1.85rem/1.15 Georgia, "Times New Roman", serif; letter-spacing: -.025em; color: var(--accent); margin: 0; min-width: 0; white-space: nowrap }
 .brand:hover { color: var(--ink) }

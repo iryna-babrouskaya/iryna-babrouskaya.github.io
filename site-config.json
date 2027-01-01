@@ -12,5 +12,8 @@
     "provider": "goatcounter",
     "siteCode": "curious-by-design",
     "technicalPreview": true
+  },
+  "layout": {
+    "bottomFooter": true
   }
 }

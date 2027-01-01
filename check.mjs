@@ -17,6 +17,8 @@ for(const page of pages){
  const body=readFileSync(page,"utf8");
  if(!/<h1(?:\s[^>]*)?>/.test(body)||!body.includes(config.public?'content="index,follow"':'content="noindex,nofollow"'))throw Error("Missing heading or indexing policy: "+page);
  const lang=body.match(/<html lang="([^"]+)"/)[1];
+ const bodyClasses=body.match(/<body class="([^"]*)"/)?.[1].split(/\s+/)||[];
+ if(bodyClasses.includes("footer-at-bottom")!==(config.layout?.bottomFooter===true))throw Error("Incorrect footer layout class: "+page);
  const route=relative(root,dirname(page)).split(sep).filter(Boolean);
  const sub=lang===defaultLang?route:route.slice(1);
  if(lang!==defaultLang&&route[0]!==lang)throw Error("Incorrect locale path: "+page);
