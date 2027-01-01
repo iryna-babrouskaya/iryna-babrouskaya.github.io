@@ -7,6 +7,10 @@ const walk=p=>readdirSync(p).flatMap(n=>statSync(join(p,n)).isDirectory()?walk(j
 const languages=["be","en","lt"];
 const config=JSON.parse(readFileSync("site-config.json","utf8"));
 const styles=readFileSync(join(root,"styles.css"));
+const lightTheme=styles.toString().split("@media (prefers-color-scheme: dark)")[0];
+for(const [name,value] of Object.entries(config.themeColor?.lightText||{})){
+ if(!lightTheme.includes(`--${name}: ${value};`))throw Error("Light text palette mismatch: "+name);
+}
 const cssVersion=createHash("sha256").update(styles).digest("hex").slice(0,12);
 const googlePath=config.googleVerificationFile?join(root,config.googleVerificationFile):null;
 const pages=walk(root).filter(p=>p.endsWith(".html")&&p!==googlePath);

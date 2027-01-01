@@ -2,15 +2,15 @@
   color-scheme: light dark;
   --bg: #f0e9df;
   --surface: #f8f2e9;
-  --ink: #3b3029;
-  --muted: #625247;
-  --accent: #784b35;
+  --ink: #303b33;
+  --muted: #48574d;
+  --accent: #355d4a;
   --line: #cbbbac;
   --soft: #e7dacc;
-  --date: #59473c;
+  --date: #3d4c42;
   --date-opacity: .9;
   --selection: #dfc7b1;
-  --tag-hover: #603b28;
+  --tag-hover: #2c4f3e;
   --shadow: #49322417;
   --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }

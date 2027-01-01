@@ -20,6 +20,13 @@
   },
   "themeColor": {
     "light": "#f0e9df",
-    "dark": "#101722"
+    "dark": "#101722",
+    "lightText": {
+      "ink": "#303b33",
+      "muted": "#48574d",
+      "accent": "#355d4a",
+      "date": "#3d4c42",
+      "tag-hover": "#2c4f3e"
+    }
   }
 }
