@@ -9,7 +9,27 @@
     "summary": "I study psychology independently and explore how technology and creativity affect people.",
     "bio": "Previously I led frontend development. Now I am expanding my engineering experience into full-stack development, including the use of AI tools. Alongside that, I study psychology independently and explore connections between technology, creativity and human experience. In my free time, I pursue creative projects."
   },
-  "education": [],
+  "education": [
+    {
+      "startDate": "2008-09",
+      "endDate": "2013-06",
+      "be": {
+        "title": "Беларускі дзяржаўны ўніверсітэт",
+        "institution": "Механіка-матэматычны факультэт (ММФ)",
+        "description": "Кафедра матэматычных метадаў у эканоміцы. Спецыяльнасць: матэматык, матэматык-эканаміст."
+      },
+      "en": {
+        "title": "Belarusian State University",
+        "institution": "Faculty of Mechanics and Mathematics",
+        "description": "Department of Mathematical Methods in Economics. Bachelor's degree, Financial Mathematics. Qualification: mathematician, mathematician-economist."
+      },
+      "lt": {
+        "title": "Baltarusijos valstybinis universitetas",
+        "institution": "Mechanikos ir matematikos fakultetas",
+        "description": "Matematinių metodų ekonomikoje katedra. Finansų matematikos bakalauro laipsnis. Kvalifikacija: matematikė, matematikė-ekonomistė."
+      }
+    }
+  ],
   "courses": [
     {
       "status": "in-progress",

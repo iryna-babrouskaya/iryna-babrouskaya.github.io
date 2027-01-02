@@ -2,6 +2,7 @@ import {readdirSync,readFileSync,existsSync,statSync} from "node:fs";
 import {join,dirname,resolve,relative,sep} from "node:path";
 import vm from "node:vm";
 import {createHash} from "node:crypto";
+function esc(s){return String(s).replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]))}
 const root=resolve("dist");
 const walk=p=>readdirSync(p).flatMap(n=>statSync(join(p,n)).isDirectory()?walk(join(p,n)):[join(p,n)]);
 const languages=["be","en","lt"];
@@ -35,6 +36,12 @@ for(const page of pages){
  if(sub.length===1&&sub[0]==="about"){
   const profile=body.match(/<main class="([^"]*)"\s*>/)?.[1].split(/\s+/)||[];
   if(!profile.includes("profile-detail")||profile.includes("profile-full-width")!==(config.layout?.profileFullWidth===true))throw Error("Incorrect profile layout: "+page);
+  const educationData=JSON.parse(readFileSync("profile.json","utf8")).education;
+  for(const item of educationData.filter(e=>e.startDate&&e.endDate)){
+   const localized=item[lang];
+   if(!localized?.title||!localized.institution||!localized.description)throw Error("Incomplete localized education: "+lang);
+   if(!body.includes(esc(localized.title))||!body.includes(esc(localized.institution))||!body.includes(esc(localized.description))||!body.includes('datetime="'+item.startDate+'"')||!body.includes('datetime="'+item.endDate+'"'))throw Error("Missing education details: "+page);
+  }
   const courseData=JSON.parse(readFileSync("profile.json","utf8")).courses;
   const labels={be:["Курсы","Адукацыя","У працэсе"],en:["Courses","Education","In progress"],lt:["Kursai","Išsilavinimas","Mokomasi"]}[lang];
   const courseStart=body.indexOf("<h2>"+labels[0]+"</h2>");
