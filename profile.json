@@ -10,7 +10,46 @@
     "bio": "Previously I led frontend development. Now I am expanding my engineering experience into full-stack development, including the use of AI tools. Alongside that, I study psychology independently and explore connections between technology, creativity and human experience. In my free time, I pursue creative projects."
   },
   "education": [],
-  "courses": [],
+  "courses": [
+    {
+      "status": "in-progress",
+      "url": "https://ethics-of-ai.mooc.fi/",
+      "be": {
+        "title": "Ethics of AI",
+        "institution": "Хельсінкскі ўніверсітэт · MOOC.fi",
+        "description": "Этычныя аспекты распрацоўкі і выкарыстання штучнага інтэлекту: адказнасць, празрыстасць, справядлівасць і правы чалавека."
+      },
+      "en": {
+        "title": "Ethics of AI",
+        "institution": "University of Helsinki · MOOC.fi",
+        "description": "Ethical questions in the development and use of artificial intelligence, including accountability, transparency, fairness and human rights."
+      },
+      "lt": {
+        "title": "Ethics of AI",
+        "institution": "Helsinkio universitetas · MOOC.fi",
+        "description": "Dirbtinio intelekto kūrimo ir naudojimo etikos klausimai: atsakomybė, skaidrumas, teisingumas ir žmogaus teisės."
+      }
+    },
+    {
+      "status": "in-progress",
+      "url": "https://www.coursera.org/learn/introduction-psychology",
+      "be": {
+        "title": "Introduction to Psychology",
+        "institution": "Ельскі ўніверсітэт · Coursera",
+        "description": "Уводзіны ў навуковае вывучэнне псіхікі і паводзін чалавека: успрыманне, памяць, эмоцыі, развіццё і сацыяльная псіхалогія."
+      },
+      "en": {
+        "title": "Introduction to Psychology",
+        "institution": "Yale University · Coursera",
+        "description": "An introduction to the science of the mind and behavior, covering perception, memory, emotions, development and social psychology."
+      },
+      "lt": {
+        "title": "Introduction to Psychology",
+        "institution": "Jeilio universitetas · Coursera",
+        "description": "Įvadas į mokslinį žmogaus psichikos ir elgesio tyrinėjimą: suvokimas, atmintis, emocijos, raida ir socialinė psichologija."
+      }
+    }
+  ],
   "certificates": [],
   "lt": {
     "summary": "Savarankiškai mokausi psichologijos ir domiuosi technologijų bei kūrybos poveikiu žmogui.",

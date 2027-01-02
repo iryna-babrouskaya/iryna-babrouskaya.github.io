@@ -115,7 +115,11 @@ button.tag:hover { color: var(--tag-hover); text-decoration: underline; text-und
 .article .profile-empty { color: var(--muted); font-size: .92rem }
 .profile-section { margin: 24px 0 0 }
 .profile-section h2 { margin: 0 0 6px }
-.credentials { display: grid; gap: 14px }
+.credentials { display: grid; gap: 18px }
+.credentials .entry-top { flex-wrap: wrap; column-gap: 12px; row-gap: 4px }
+.credential-status { color: var(--accent); background: var(--soft); border-radius: 4px; padding: 2px 8px; font-size: .82rem; font-weight: 600; white-space: nowrap }
+.article .credential-institution { color: var(--muted); font-size: .92rem; margin: 4px 0 0 }
+.article .credential-description { margin: 6px 0 0 }
 .article .profile-disclaimer { margin: 25px 0 0; padding-top: 14px; border-top: 1px solid var(--line) }
 .footer-at-bottom .profile-detail .profile-disclaimer { margin: 0 }
 .article a.ext { color: var(--accent); text-decoration: underline; text-underline-offset: 3px }

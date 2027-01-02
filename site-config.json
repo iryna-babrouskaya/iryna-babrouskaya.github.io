@@ -16,7 +16,8 @@
   },
   "layout": {
     "bottomFooter": true,
-    "profileFullWidth": true
+    "profileFullWidth": true,
+    "profileCoursesFirst": true
   },
   "themeColor": {
     "light": "#f0e9df",

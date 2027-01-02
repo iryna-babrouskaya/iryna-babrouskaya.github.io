@@ -35,6 +35,16 @@ for(const page of pages){
  if(sub.length===1&&sub[0]==="about"){
   const profile=body.match(/<main class="([^"]*)"\s*>/)?.[1].split(/\s+/)||[];
   if(!profile.includes("profile-detail")||profile.includes("profile-full-width")!==(config.layout?.profileFullWidth===true))throw Error("Incorrect profile layout: "+page);
+  const courseData=JSON.parse(readFileSync("profile.json","utf8")).courses;
+  const labels={be:["Курсы","Адукацыя","У працэсе"],en:["Courses","Education","In progress"],lt:["Kursai","Išsilavinimas","Mokomasi"]}[lang];
+  const courseStart=body.indexOf("<h2>"+labels[0]+"</h2>");
+  const educationStart=body.indexOf("<h2>"+labels[1]+"</h2>");
+  if(config.layout?.profileCoursesFirst===true&&!(courseStart>=0&&courseStart<educationStart))throw Error("Courses must precede education: "+page);
+  for(const course of courseData.filter(c=>c.status==="in-progress")){
+   const localized=course[lang];
+   if(!localized?.title||!localized.institution||!localized.description||!course.url)throw Error("Incomplete localized course: "+lang);
+   if(!body.includes(localized.title)||!body.includes(localized.institution)||!body.includes(localized.description)||!body.includes(course.url)||!body.includes('<span class="credential-status">'+labels[2]+'</span>'))throw Error("Missing in-progress course details: "+page);
+  }
   if(!/<div class="profile-content">[\s\S]*<\/div><p class="author-note profile-disclaimer">[\s\S]*?<\/p><\/main><footer class="foot">/.test(body))throw Error("Profile disclaimer must follow profile content immediately before the footer: "+page);
  }
  const nav=body.match(/<div class="languages"[^>]*>(.*?)<\/div>/s)?.[1];
